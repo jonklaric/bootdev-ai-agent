@@ -1,6 +1,37 @@
 import os
-
 from config import MAX_CHARS
+
+# schema_get_file_content = types.FunctionDeclaration(
+#     name="get_file_content",
+#     description="Reads the contents of a file relative to the working directory, providing the first MAX_CHARS characters and indicating if the file was truncated",
+#     parameters=types.Schema(
+#         type=types.Type.OBJECT,
+#         properties={
+#             "file_path": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="File path to read from, relative to the working directory (default is the working directory itself)",
+#             ),
+#         },
+#         required=["file_path"],
+#     ),
+# )
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Gets the content of a file (up to a fixed MAX_CHARS characters) relative to the working directory.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The file path of the file to read from, relative to the working directory.",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
 
 def get_file_content(working_directory: str, file_path: str) -> str:
     try:

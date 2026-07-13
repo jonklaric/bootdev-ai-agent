@@ -1,4 +1,45 @@
 import os
+# from google.genai import types
+
+# schema_write_file = types.FunctionDeclaration(
+#     name="write_file",
+#     description="Writes to a file relative to the working directory, returning the number of characters written",
+#     parameters=types.Schema(
+#         type=types.Type.OBJECT,
+#         properties={
+#             "file_path": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="File path to write to, relative to the working directory (default is the working directory itself)",
+#             ),
+#             "content": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="Content to write to the file",
+#             ),
+#         },
+#     ),
+# )
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Writes to a file relative to the working directory, returning the number of characters written",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path of the file to write to, relative to the working directory.",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Content to write to the file.",
+                },
+            },
+            "required": ["file_path", "content"],
+        },
+    },
+}
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:

@@ -7,15 +7,25 @@ else:
     print(f"lorem.txt length: {len(result)}")
     print(f"lorem.txt truncated: {'truncated' in result}")
 
+
 result = get_file_content("calculator", "main.py")
-print("Result for \'calculator/main.py\':")
 print(result)
+
 result = get_file_content("calculator", "pkg/calculator.py")
-print("Result for \'calculator/pkg/calculator.py\':")
 print(result)
+
 result = get_file_content("calculator", "/bin/cat")
-print("Result for \'calculator/bin/cat\':")
 print(result)
+
 result = get_file_content("calculator", "pkg/does_not_exist.py")
-print("Result for \'calculator/pkg/does_not_exist.py\':")
 print(result)
+
+# result = get_file_content("calculator", "pkg/calculator.py")
+# print("Result for \'calculator/pkg/calculator.py\':")
+# print(result)
+# result = get_file_content("calculator", "/bin/cat")
+# print("Result for \'calculator/bin/cat\':")
+# print(result)
+# result = get_file_content("calculator", "pkg/does_not_exist.py")
+# print("Result for \'calculator/pkg/does_not_exist.py\':")
+# print(result)

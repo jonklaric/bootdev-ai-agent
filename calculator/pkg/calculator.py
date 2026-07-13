@@ -5,12 +5,14 @@ from collections.abc import Callable
 
 class Calculator:
     def __init__(self) -> None:
+        # Define basic arithmetic operators
         self.operators: dict[str, Callable[[float, float], float]] = {
             "+": lambda a, b: a + b,
             "-": lambda a, b: a - b,
             "*": lambda a, b: a * b,
             "/": lambda a, b: a / b,
         }
+        # Correct operator precedence: * and / have higher precedence than + and -
         self.precedence: dict[str, int] = {
             "+": 1,
             "-": 1,
@@ -19,6 +21,10 @@ class Calculator:
         }
 
     def evaluate(self, expression: str) -> float | None:
+        """Evaluate a space‑separated infix expression.
+
+        Returns ``None`` for an empty or whitespace‑only expression.
+        """
         if not expression or expression.isspace():
             return None
         tokens = expression.strip().split()
@@ -30,6 +36,7 @@ class Calculator:
 
         for token in tokens:
             if token in self.operators:
+                # Apply operators with higher or equal precedence before pushing the new one
                 while (
                     operators
                     and operators[-1] in self.operators
@@ -40,25 +47,23 @@ class Calculator:
             else:
                 try:
                     values.append(float(token))
-                except ValueError:
-                    raise ValueError(f"invalid token: {token}")
+                except ValueError as exc:
+                    raise ValueError(f"invalid token: {token}") from exc
 
+        # Apply any remaining operators
         while operators:
             self._apply_operator(operators, values)
 
         if len(values) != 1:
             raise ValueError("invalid expression")
-
         return values[0]
 
     def _apply_operator(self, operators: list[str], values: list[float]) -> None:
         if not operators:
             return
-
         operator = operators.pop()
         if len(values) < 2:
             raise ValueError(f"not enough operands for operator {operator}")
-
         b = values.pop()
         a = values.pop()
         values.append(self.operators[operator](a, b))
